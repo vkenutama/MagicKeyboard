@@ -1,0 +1,2 @@
+E:\Dev\MagicKeyboard\dist\mouse_config.json
+E:\Dev\MagicKeyboard\dist\MagicKeyboard.exe

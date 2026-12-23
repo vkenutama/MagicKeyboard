@@ -1,0 +1,13 @@
+[Unit]
+Description=MagicKeyboard 1000Hz Custom Mouse & Layer Engine (Linux)
+After=graphical-session.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/vkenutama/Dev/MagicKeyboard/MagicKeyboard.Linux
+ExecStart=/usr/bin/sg input -c "/usr/bin/python3 /home/vkenutama/Dev/MagicKeyboard/MagicKeyboard.Linux/main.py"
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target

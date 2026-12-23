@@ -1,0 +1,6 @@
+E:\Dev\MagicKeyboard\MagicKeyboard\bin\Release\net8.0-windows\publish\MagicKeyboard.exe
+E:\Dev\MagicKeyboard\MagicKeyboard\bin\Release\net8.0-windows\publish\mouse_config.json
+E:\Dev\MagicKeyboard\MagicKeyboard\bin\Release\net8.0-windows\publish\MagicKeyboard.dll
+E:\Dev\MagicKeyboard\MagicKeyboard\bin\Release\net8.0-windows\publish\MagicKeyboard.deps.json
+E:\Dev\MagicKeyboard\MagicKeyboard\bin\Release\net8.0-windows\publish\MagicKeyboard.runtimeconfig.json
+E:\Dev\MagicKeyboard\MagicKeyboard\bin\Release\net8.0-windows\publish\MagicKeyboard.pdb

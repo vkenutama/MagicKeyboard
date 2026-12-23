@@ -1,0 +1,13 @@
+E:\Dev\MagicKeyboard\MagicKeyboard\bin\Release\net8.0-windows\win-x64\mouse_config.json
+E:\Dev\MagicKeyboard\MagicKeyboard\bin\Release\net8.0-windows\win-x64\MagicKeyboard.exe
+E:\Dev\MagicKeyboard\MagicKeyboard\bin\Release\net8.0-windows\win-x64\MagicKeyboard.deps.json
+E:\Dev\MagicKeyboard\MagicKeyboard\bin\Release\net8.0-windows\win-x64\MagicKeyboard.runtimeconfig.json
+E:\Dev\MagicKeyboard\MagicKeyboard\bin\Release\net8.0-windows\win-x64\MagicKeyboard.dll
+E:\Dev\MagicKeyboard\MagicKeyboard\obj\Release\net8.0-windows\win-x64\MagicKeyboard.GeneratedMSBuildEditorConfig.editorconfig
+E:\Dev\MagicKeyboard\MagicKeyboard\obj\Release\net8.0-windows\win-x64\MagicKeyboard.AssemblyInfoInputs.cache
+E:\Dev\MagicKeyboard\MagicKeyboard\obj\Release\net8.0-windows\win-x64\MagicKeyboard.AssemblyInfo.cs
+E:\Dev\MagicKeyboard\MagicKeyboard\obj\Release\net8.0-windows\win-x64\MagicKeyboard.csproj.CoreCompileInputs.cache
+E:\Dev\MagicKeyboard\MagicKeyboard\obj\Release\net8.0-windows\win-x64\MagicKeyboard.dll
+E:\Dev\MagicKeyboard\MagicKeyboard\obj\Release\net8.0-windows\win-x64\refint\MagicKeyboard.dll
+E:\Dev\MagicKeyboard\MagicKeyboard\obj\Release\net8.0-windows\win-x64\MagicKeyboard.genruntimeconfig.cache
+E:\Dev\MagicKeyboard\MagicKeyboard\obj\Release\net8.0-windows\win-x64\ref\MagicKeyboard.dll

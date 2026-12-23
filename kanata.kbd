@@ -1,0 +1,83 @@
+;; MagicKeyboard - Minimal Kanata Test Config (Simple Mouse Movement)
+;; Terinspirasi dari keymap qmk_firmware/keyboards/planck/keymaps/ppy:
+;; - Gerak mouse: I (atas), J (kiri), K (bawah), L (kanan)
+;; - Scroll     : P (atas), ; / scln (bawah) -> mulai pelan, makin lama ditekan makin cepat (ada batas maks)
+;; - Klik       : N (klik kiri), M (klik kanan)
+;; - Kecepatan  : S (mode pelan 30% + scroll lambat), F (mode cepat 200% + scroll cepat)
+;; - CapsLock   : CapsLock + Tab (toggle CapsLock asli ON/OFF)
+;; - Reload     : R (live reload config tanpa restart Kanata)
+;;
+;; Cara pakai:
+;; - Tap CapsLock           -> Esc
+;; - Hold CapsLock + tombol -> Aktifkan layer mouse
+
+(defcfg
+  ;; Semua tombol yang tidak ada di defsrc tetap berjalan normal
+  process-unmapped-keys yes
+  ;; Akselerasi berlanjut halus saat pindah arah (tanpa mengunci diagonal 45°)
+  movemouse-inherit-accel-state yes
+)
+
+(defsrc
+  tab       r              i         p
+  caps s    f         j    k    l    scln
+                 n    m
+)
+
+(deflayer base
+  tab       r              i         p
+  @caps_mouse s f     j    k    l    scln
+                 n    m
+)
+
+(deflayer mouse
+  caps      lrld           @m_up     @w_up
+  _    @mode_slow @mode_fast @m_left @m_down @m_right @w_down
+                 mlft mrgt
+)
+
+(deflayer mouse_slow
+  _         _              @m_up_slow @w_up_slow
+  _    _    _         @m_left_slow @m_down_slow @m_right_slow @w_down_slow
+                 _    _
+)
+
+(deflayer mouse_fast
+  _         _              _         @w_up_fast
+  _    _    _         _    _    _    @w_down_fast
+                 _    _
+)
+
+(defalias
+  ;; Tap cepat = Esc, Tahan = aktifkan layer mouse secara instan saat tombol lain ditekan
+  caps_mouse (tap-hold-press 200 200 esc (layer-while-held mouse))
+
+  ;; Gerak mouse berakselerasi ~1000Hz (1..2 px setiap 1ms):
+  ;; (interval-ms ramp-time-ms min-px max-px)
+  m_up    (movemouse-accel-up    1 600 1 2)
+  m_down  (movemouse-accel-down  1 600 1 2)
+  m_left  (movemouse-accel-left  1 600 1 2)
+  m_right (movemouse-accel-right 1 600 1 2)
+
+  ;; Gerak mouse mode lambat/presisi: 1 px setiap 4ms (~250 px/detik)
+  m_up_slow    (movemouse-up    4 1)
+  m_down_slow  (movemouse-down  4 1)
+  m_left_slow  (movemouse-left  4 1)
+  m_right_slow (movemouse-right 4 1)
+
+  ;; Scroll berakselerasi: (initial-velocity max-velocity accel-multiplier decel-multiplier)
+  ;; Mulai cukup responsif (10), makin lama ditekan makin cepat (1.08x), berhenti di batas maks (350)
+  w_up    (mwheel-accel-up   10 350 1.08 0.7)
+  w_down  (mwheel-accel-down 10 350 1.08 0.7)
+
+  ;; Scroll lambat (presisi) & scroll cepat tetap: (interval-ms distance-px)
+  w_up_slow   (mwheel-up   60 25)
+  w_down_slow (mwheel-down 60 25)
+  w_up_fast   (mwheel-up   30 160)
+  w_down_fast (mwheel-down 30 160)
+
+  ;; Tahan S untuk masuk mode presisi (kursor 4ms/px + scroll lambat)
+  ;; Tahan F untuk mode cepat (kursor 200% + scroll cepat)
+  mode_slow (layer-while-held mouse_slow)
+  mode_fast (multi (movemouse-speed 200) (layer-while-held mouse_fast))
+)
